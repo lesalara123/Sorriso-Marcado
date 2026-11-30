@@ -1,4 +1,3 @@
-
 package com.example.sorrisomarcado.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -10,13 +9,14 @@ import androidx.compose.runtime.Composable
 private val DarkColorScheme = darkColorScheme(
     primary = AzulSorriso,
     secondary = AzulSorrisoEscuro,
-    tertiary = Pink80
+    tertiary = AzulClaro
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = AzulSorriso,
     secondary = AzulSorrisoEscuro,
-    tertiary = Pink40
+    tertiary = AzulProfundo,
+    background = AzulMuitoClaro
 )
 
 @Composable
