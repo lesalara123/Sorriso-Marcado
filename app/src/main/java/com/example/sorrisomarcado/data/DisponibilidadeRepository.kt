@@ -1,5 +1,6 @@
-
 package com.example.sorrisomarcado.data
+
+import kotlinx.coroutines.flow.Flow
 
 class DisponibilidadeRepository(
     private val disponibilidadeDao: DisponibilidadeDao
@@ -21,10 +22,20 @@ class DisponibilidadeRepository(
         return disponibilidadeDao.listarTodas()
     }
 
+    fun observarTodas(): Flow<List<Disponibilidade>> {
+        return disponibilidadeDao.observarTodas()
+    }
+
     suspend fun listarPorDentista(
         dentistaId: Int
     ): List<Disponibilidade> {
         return disponibilidadeDao.listarPorDentista(dentistaId)
+    }
+
+    fun observarPorDentista(
+        dentistaId: Int
+    ): Flow<List<Disponibilidade>> {
+        return disponibilidadeDao.observarPorDentista(dentistaId)
     }
 
     suspend fun listarDisponiveisPorData(

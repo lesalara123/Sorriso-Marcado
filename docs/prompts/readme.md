@@ -9,6 +9,7 @@ Esta pasta armazena os prompts utilizados no planejamento, desenvolvimento, aná
 | `001-analise-arquitetura.md` | Análise técnica e arquitetural do projeto |
 | `002-icone-splash-screen.md` | Criação do ícone e configuração da Splash Screen |
 | `003-padrao-de-desenvolvimento.md` | Instruções reutilizáveis para implementar funcionalidades |
+| `004-modulo-dentistas-disponibilidades.md` | Implementação do módulo completo de dentistas e disponibilidades |
 
 ## Padrão de documentação
 

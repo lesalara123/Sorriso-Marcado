@@ -1,5 +1,4 @@
-
-package com.example.sorrisomarcado.ui.navigation
+﻿package com.example.sorrisomarcado.ui.navigation
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -16,18 +15,21 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 
 import com.example.sorrisomarcado.SorrisoApplication
+import com.example.sorrisomarcado.data.DentistaRepository
 import com.example.sorrisomarcado.data.DisponibilidadeRepository
 import com.example.sorrisomarcado.data.PacienteRepository
 import com.example.sorrisomarcado.ui.components.BottomNavigationBar
 import com.example.sorrisomarcado.ui.components.MainDestination
+import com.example.sorrisomarcado.ui.screens.CadastroDentistaScreen
 import com.example.sorrisomarcado.ui.screens.CadastroPacienteScreen
 import com.example.sorrisomarcado.ui.screens.CadastroScreen
+import com.example.sorrisomarcado.ui.screens.DentistasScreen
 import com.example.sorrisomarcado.ui.screens.DetalhesPacienteScreen
+import com.example.sorrisomarcado.ui.screens.DisponibilidadeScreen
 import com.example.sorrisomarcado.ui.screens.EdicaoPacienteScreen
 import com.example.sorrisomarcado.ui.screens.EdicaoScreen
 import com.example.sorrisomarcado.ui.screens.HomeScreen
 import com.example.sorrisomarcado.ui.screens.PacientesScreen
-import com.example.sorrisomarcado.DisponibilidadeScreen
 
 @Composable
 fun NavGraph(navController: NavHostController) {
@@ -41,6 +43,12 @@ fun NavGraph(navController: NavHostController) {
 
     val pacienteRepository = remember(pacienteDao) {
         PacienteRepository(pacienteDao)
+    }
+
+    val dentistaDao = application.database.dentistaDao()
+
+    val dentistaRepository = remember(dentistaDao) {
+        DentistaRepository(dentistaDao)
     }
 
     val disponibilidadeDao =
@@ -60,12 +68,13 @@ fun NavGraph(navController: NavHostController) {
     val showBottomBar = currentRoute in listOf(
         "home",
         "pacientes",
+        "dentistas",
         "disponibilidade"
     )
 
     val selectedDestination = when (currentRoute) {
         "pacientes" -> MainDestination.Pacientes
-        "disponibilidade" -> MainDestination.Dentistas
+        "dentistas", "disponibilidade" -> MainDestination.Dentistas
         else -> MainDestination.Agenda
     }
 
@@ -96,8 +105,11 @@ fun NavGraph(navController: NavHostController) {
                             }
 
                             MainDestination.Dentistas -> {
-                                navController.navigate("disponibilidade") {
+                                navController.navigate("dentistas") {
                                     launchSingleTop = true
+                                    popUpTo("home") {
+                                        inclusive = false
+                                    }
                                 }
                             }
 
@@ -229,21 +241,93 @@ fun NavGraph(navController: NavHostController) {
                 )
             }
 
-            // Disponibilidade dos dentistas
-            composable("disponibilidade") {
-                DisponibilidadeScreen(
-                    repository = disponibilidadeRepository
+            // Lista de dentistas
+            composable("dentistas") {
+                DentistasScreen(
+                    repository = dentistaRepository,
+                    onNovoDentista = {
+                        navController.navigate("cadastroDentista")
+                    },
+                    onEditarDentista = { dentistaId ->
+                        navController.navigate("edicaoDentista/$dentistaId")
+                    },
+                    onVerDisponibilidade = { dentistaId ->
+                        navController.navigate("disponibilidade/$dentistaId")
+                    }
                 )
             }
+
+            // Cadastro de dentista
+            composable("cadastroDentista") {
+                CadastroDentistaScreen(
+                    repository = dentistaRepository,
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    }
+                )
+            }
+
+            // Edição de dentista
+            composable(
+                route = "edicaoDentista/{dentistaId}",
+                arguments = listOf(
+                    navArgument("dentistaId") {
+                        type = NavType.IntType
+                    }
+                )
+            ) { backStackEntry ->
+
+                val dentistaId =
+                    backStackEntry.arguments?.getInt("dentistaId") ?: 0
+
+                CadastroDentistaScreen(
+                    dentistaId = dentistaId,
+                    repository = dentistaRepository,
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    }
+                )
+            }
+
+            // Disponibilidade dos dentistas (sem ID pré-selecionado)
+            composable("disponibilidade") {
+                DisponibilidadeScreen(
+                    dentistaRepository = dentistaRepository,
+                    disponibilidadeRepository = disponibilidadeRepository,
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    },
+                    onNavigateToCadastroDentista = {
+                        navController.navigate("cadastroDentista")
+                    }
+                )
+            }
+
+            // Disponibilidade de um dentista específico (com ID pré-selecionado)
+            composable(
+                route = "disponibilidade/{dentistaId}",
+                arguments = listOf(
+                    navArgument("dentistaId") {
+                        type = NavType.IntType
+                    }
+                )
+            ) { backStackEntry ->
+
+                val dentistaId =
+                    backStackEntry.arguments?.getInt("dentistaId")
+
+                DisponibilidadeScreen(
+                    initialDentistaId = dentistaId,
+                    dentistaRepository = dentistaRepository,
+                    disponibilidadeRepository = disponibilidadeRepository,
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    },
+                    onNavigateToCadastroDentista = {
+                        navController.navigate("cadastroDentista")
+                    }
                 )
             }
         }
     }
-}
-
-@Composable
-fun DisponibilidadeScreen(
-    repository: DisponibilidadeRepository
-) {
-    TODO("Not yet implemented")
 }

@@ -1,4 +1,3 @@
-
 package com.example.sorrisomarcado.data
 
 import android.content.Context
@@ -22,6 +21,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun consultaDao(): ConsultaDao
 
     abstract fun pacienteDao(): PacienteDao
+
+    abstract fun dentistaDao(): DentistaDao
 
     abstract fun disponibilidadeDao(): DisponibilidadeDao
 

@@ -1,4 +1,3 @@
-
 package com.example.sorrisomarcado.data
 
 import androidx.room.Dao
@@ -6,6 +5,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface DisponibilidadeDao {
@@ -22,8 +22,14 @@ interface DisponibilidadeDao {
     @Query("SELECT * FROM disponibilidades ORDER BY data, horaInicio")
     suspend fun listarTodas(): List<Disponibilidade>
 
+    @Query("SELECT * FROM disponibilidades ORDER BY data, horaInicio")
+    fun observarTodas(): Flow<List<Disponibilidade>>
+
     @Query("SELECT * FROM disponibilidades WHERE dentistaId = :dentistaId ORDER BY data, horaInicio")
     suspend fun listarPorDentista(dentistaId: Int): List<Disponibilidade>
+
+    @Query("SELECT * FROM disponibilidades WHERE dentistaId = :dentistaId ORDER BY data, horaInicio")
+    fun observarPorDentista(dentistaId: Int): Flow<List<Disponibilidade>>
 
     @Query("SELECT * FROM disponibilidades WHERE data = :data AND disponivel = 1 ORDER BY horaInicio")
     suspend fun listarDisponiveisPorData(data: String): List<Disponibilidade>
