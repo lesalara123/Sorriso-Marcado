@@ -1,3 +1,4 @@
+
 package com.example.sorrisomarcado.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -7,16 +8,28 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
 private val DarkColorScheme = darkColorScheme(
-    primary = AzulSorriso,
-    secondary = AzulSorrisoEscuro,
-    tertiary = AzulClaro
+    primary = VerdeMenta,
+    onPrimary = VerdePetroleoEscuro,
+    secondary = VerdeSecundario,
+    onSecondary = Branco,
+    tertiary = VerdeMenta,
+    background = VerdePetroleoEscuro,
+    onBackground = Branco,
+    surface = VerdePetroleoEscuro,
+    onSurface = Branco
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = AzulSorriso,
-    secondary = AzulSorrisoEscuro,
-    tertiary = AzulProfundo,
-    background = AzulMuitoClaro
+    primary = VerdePetroleo,
+    onPrimary = Branco,
+    secondary = VerdeSecundario,
+    onSecondary = Branco,
+    tertiary = VerdeMenta,
+    background = FundoPrincipal,
+    onBackground = TextoPrincipal,
+    surface = Branco,
+    onSurface = TextoPrincipal,
+    outline = Borda
 )
 
 @Composable
